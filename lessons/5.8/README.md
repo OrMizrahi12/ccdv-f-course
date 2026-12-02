@@ -1,19 +1,17 @@
-# Lesson 5.8: One app, many interfaces
+# Lesson 5.8: One app, many surfaces
 
-The two experiments and the session test from the lesson, exactly as they were committed on camera (commit `ce82fcc`, "One question, six interfaces; one session per item, enforced").
+Companion files for **CCDV-F v1.1 · Domain 3, Skill 1 (Claude Code Operation) & Domain 2, Skill 2 (Application Boundary and Surface Behavior)**.
 
-| File | What it is |
-|---|---|
-| `experiments/interfaces.py` | one question, six paths: the Messages API with and without CLAUDE.md, the Agent SDK with and without project settings, `claude -p` with and without `--bare`; one table |
-| `experiments/session_hygiene.py` | four reviews in one shared session vs four fresh `query()` calls: context at the start of each review, cost, and any mention of another item |
-| `tests/test_sessions.py` | `ask()` must refuse a saved session that belongs to another item |
+## Files
+- `lesson-notes.md` — concise exam study notes covering all five v1.1 Claude Code surfaces (CLI, Desktop, IDE, Web, Mobile), `CLAUDE.md` and `settings.json` precedence, headless `claude -p` vs `--bare` isolation, and the four-layer platform application boundary.
+- `experiments/surfaces_map.py` — runnable v1.1 script printing the five-surface reference, four-layer platform boundary table, and live Messages API proof (`anthropic-version: 2026-10-21`, `claude-haiku-5-5`, without vs with explicit `system` rule).
+- `experiments/interfaces.py` — six-path interface comparison across Messages API, Claude Agent SDK (`setting_sources`), and `claude -p` / `--bare`.
+- `experiments/session_hygiene.py` — shared session vs isolated session comparison.
+- `tests/test_sessions.py` — session isolation test for `quiz-forge`.
 
-Start from your `quiz-forge` project at the Lesson 5.7 state, with the environment active and an API key in `.env`:
+## Run locally
+With your `quiz-forge` virtual environment active and `ANTHROPIC_API_KEY` set in `.env`:
 
 ```bash
-python experiments/interfaces.py                  # no / yes / no / yes / no / yes on camera
-python -m experiments.session_hygiene             # a few minutes
-python -m pytest -q tests/test_sessions.py        # 1 failed, until you add the two lines to ask()
+python experiments/surfaces_map.py
 ```
-
-Cost: on camera, one run of the six paths cost about $0.01 to $0.02 and the hygiene run about $0.29, on Haiku 4.5. The student kit has the two lines for `ask()`, the full steps for Windows, macOS and Linux, and what the lesson printed.

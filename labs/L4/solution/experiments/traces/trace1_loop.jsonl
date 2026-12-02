@@ -1,0 +1,9 @@
+{"turn": 1, "tool": "search_docs", "args": {"q": "SSO SAML setup"}, "result_count": 0, "tokens": 2100}
+{"turn": 2, "tool": "search_docs", "args": {"q": "SAML SSO config"}, "result_count": 0, "tokens": 3400}
+{"turn": 3, "tool": "search_docs", "args": {"q": "enterprise SSO"}, "result_count": 0, "tokens": 4800}
+{"turn": 4, "tool": "search_docs", "args": {"q": "SSO SAML setup"}, "result_count": 0, "tokens": 6300}
+{"turn": 5, "tool": "search_docs", "args": {"q": "single sign on"}, "result_count": 0, "tokens": 7900}
+{"turn": 6, "tool": "search_docs", "args": {"q": "SAML SSO config"}, "result_count": 0, "tokens": 9600}
+{"turn": 7, "tool": "search_docs", "args": {"q": "SSO docs"}, "result_count": 0, "tokens": 11400}
+{"turn": 8, "tool": "search_docs", "args": {"q": "SSO SAML setup"}, "result_count": 0, "tokens": 13300}
+{"turn": 9, "status": "aborted_timeout", "reason": "no_max_iterations_guard", "tokens": 15200}

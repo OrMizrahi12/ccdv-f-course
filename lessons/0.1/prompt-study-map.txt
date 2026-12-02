@@ -1,5 +1,3 @@
-The attached PDF is the official exam guide for the Claude Certified Developer Foundations exam (CCDV-F).
+The attached PDF is the official Claude Certified Developer - Foundations (CCDV-F) Exam Guide, Version 1.1 (effective December 7, 2026).
 
-Using only this guide, build me a one-page study map. Start with the exam basics: number of items, item types, time limit and passing score. Then list the domains, heaviest first. Under each domain, list its skills with their weights and roughly how many of the exam's items each skill is worth.
-
-Label every number you calculate as an estimate. If the guide doesn't say something, tell me instead of guessing.
+Using only this guide, build a concise one-page study map. Start with the exam basics: total items (scored and unscored), item format, time limit, passing score, fee, and validity. Then list all 8 domains heaviest first, with each domain weight, estimated scored items out of 60 (clearly labeled as estimates), and the 24 skills under their domains. Note explicitly that Version 1.1 publishes domain-level weights only and does not assign per-skill weights.

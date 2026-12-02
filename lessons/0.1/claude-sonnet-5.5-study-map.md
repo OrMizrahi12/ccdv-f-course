@@ -1,65 +1,39 @@
-# CCDV-F Study Map (from the exam guide only)
+# CCDV-F Study Map (Exam Guide v1.1, Effective December 7, 2026)
 
-## Exam basics
-- **Items:** 53
-- **Item types:** multiple-choice and multiple-response (each item states how many answers to select)
-- **Time limit:** 120 minutes (about 2.3 min/item, my estimate)
-- **Passing score:** scaled 720 on a 100-1,000 scale
-- **Fee and validity:** $125, valid 12 months
+Generated from Anthropic's official *Claude Certified Developer – Foundations Exam Guide* (Version 1.1, effective December 7, 2026) and hand-verified in Python.
 
-## Domains, heaviest first
-Item counts are **estimates** (weight × 53, rounded to 1 decimal).
+## Exam Basics
 
-**1. Applications and Integration: 33.1% (~17.5 items)**
-- Claude Application Design: 8.6% (~4.6)
-- Software Engineering Foundations: 7.4% (~3.9)
-- Claude API Mechanics: 6.8% (~3.6)
-- Configuration Management: 4.1% (~2.2)
-- Understanding Requirements: 3.4% (~1.8)
-- Systems Life Cycle: 2.8% (~1.5)
+| Item | Detail |
+|---|---|
+| Credential | Claude Certified Developer – Foundations |
+| Exam code | CCDV-F |
+| Total items | 70 (60 scored + 10 unscored; unscored items are not identified and do not affect your score) |
+| Item format | Scenario-based multiple-choice items; each item states how many responses to select |
+| Time limit | 120 minutes (~1:43 per item across all 70 items — estimate: `120 * 60 / 70 = 102.9 s`) |
+| Delivery | Proctored (Pearson OnVUE online or Pearson test center); closed book |
+| Passing score | Scaled score of 720 on a 100–1,000 scale (criterion-referenced) |
+| Exam fee | $125 USD |
+| Validity | 12 months (free non-proctored renewal on Anthropic Partner Academy if renewed on time) |
+| Cancel / reschedule | Up to 1 hour before OnVUE online appointment; up to 48 hours before test center appointment |
+| Retake policy | Waiting periods: 14 days (1st), 30 days (2nd), 90 days (3rd); max 4 attempts in 12 months |
 
-**2. Model Selection and Optimization: 16.8% (~8.9 items)**
-- Technical Fundamentals: 6.1% (~3.2)
-- LLM Fundamentals: 5.2% (~2.8)
-- Cost and Token Management: 2.8% (~1.5)
-- Model Selection and Tradeoffs: 2.7% (~1.4)
+## Domains (Heaviest First) and Estimated Scored Items
 
-**3. Agents and Workflows: 14.7% (~7.8 items)**
-- Agent Construction with Claude: 5.3% (~2.8)
-- Agent Patterns and Frameworks: 4.9% (~2.6)
-- Agent Architecture: 4.5% (~2.4)
+> **Important Version 1.1 note:** Anthropic publishes **domain-level weights only** in Version 1.1 and does **not** assign per-skill percentages. Every item count below is an arithmetic estimate (`weight × 60` scored items).
 
-**4. Prompt and Context Engineering: 11.0% (~5.8 items)**
-- Prompt Engineering: 4.6% (~2.4)
-- Context Engineering: 3.8% (~2.0)
-- Output Handling: 2.6% (~1.4)
+| Rank | Domain | Weight | Estimated Scored Items (of 60) | Skills |
+|---:|---|---:|---:|---|
+| 1 | Domain 2: Applications and Integration | 20% | ~12.0 *(estimate)* | Messages API Mechanics; Application Boundary and Surface Behavior; Configuration and SDLC Integration; Integration Resilience |
+| 2 | Domain 1: Agents and Workflows | 17% | ~10.2 *(estimate)* | Architecture and Runtime Selection; Agent SDK Construction and Hooks; Agent Pattern Diagnosis |
+| 3 | Domain 6: Prompt and Context Engineering | 15% | ~9.0 *(estimate)* | Context Management for Long-Running Sessions; Prompt Revision; Structured Output and Defensive Parsing; Grounding and Source Citation |
+| 4 | Domain 5: Model Selection and Optimization | 12% | ~7.2 *(estimate)* | Generation Mechanics and Model Options; Model Tier Selection and Release Planning; Cost Diagnosis and Optimization |
+| 5 | Domain 4: Eval, Testing, and Debugging | 10% | ~6.0 *(estimate)* | Evaluation Design; Failure-Mode Diagnosis |
+| 6 | Domain 8: Tools and MCP | 10% | ~6.0 *(estimate)* | Tool Design and Response Shaping; MCP Server Development and Integration; Capability Mechanism Selection |
+| 7 | Domain 3: Claude Code | 8% | ~4.8 *(estimate)* | Claude Code Operation; Claude Code Customization and Extension |
+| 8 | Domain 7: Security and Safety | 8% | ~4.8 *(estimate)* | Prompt Injection and Jailbreak Defense; Deterministic Guardrails and Least Privilege; API Key and Credential Handling |
+| — | **Total** | **100%** | **60.0 scored (+ 10 unscored = 70 total)** | **24 skills total** |
 
-**5. Tools and MCPs: 10.6% (~5.6 items)**
-- Tool Implementation: 4.4% (~2.3)
-- Agentic Customization: 4.1% (~2.2)
-- MCP Server Development: 2.1% (~1.1)
-
-**6. Security and Safety: 8.1% (~4.3 items)**
-- AI Application Security: 3.2% (~1.7)
-- Guardrails and Safe Deployment: 2.3% (~1.2)
-- Identity, Secrets, and Key Management: 1.6% (~0.8)
-- Claude Hooks: 1.0% (~0.5)
-
-**7. Claude Code: 3.1% (~1.6 items)**
-- Claude Code Operation: 3.1% (~1.6)
-
-**8. Eval, Testing, and Debugging: 2.6% (~1.4 items)**
-- Debugging and Error Handling: 2.6% (~1.4)
-
-The domain weights sum to 100%, and each domain's skill weights sum to its domain weight.
-
-## What the guide doesn't say
-- Whether all 53 items are scored. The guide describes weights as the share of *scored* items, so the real scored count may be lower.
-- How many items are multiple-choice versus multiple-response.
-- Whether multiple-response items give partial credit, or whether guessing is penalized.
-- How many items you must answer correctly to reach 720. The scaled score is not mapped to a percent-correct.
-- How items are distributed within a domain beyond the skill weights above.
-
-**Note:** Claude Code and Eval/Debugging together are only about 5.7% of the exam. Applications and Integration alone is about a third, so the weights favor spending your time there first.
-
-If you'd like this as a shareable doc, I can make one.
+## Study Priority Takeaway
+- The top three domains (**Applications & Integration 20% + Agents & Workflows 17% + Prompt & Context Engineering 15%**) account for **52%** (~31.2 of 60 scored items) — more than half the exam.
+- Pass/fail depends solely on your **total scaled score (720)**; section percentages on the score report are diagnostic feedback.

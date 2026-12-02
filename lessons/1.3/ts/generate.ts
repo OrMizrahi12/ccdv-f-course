@@ -3,11 +3,14 @@ import Anthropic from "@anthropic-ai/sdk";
 const client = new Anthropic();
 
 const message = await client.messages.create({
-  model: "claude-haiku-4-5",
+  model: "claude-haiku-5-5",
   max_tokens: 100,
   system: "You write quiz questions for developers.",
   messages: [
-    { role: "user", content: "Write one quiz question about HTTP status codes. Reply with the question only." },
+    {
+      role: "user",
+      content: "Write one quiz question about HTTP status codes. Reply with the question only.",
+    },
   ],
 });
 

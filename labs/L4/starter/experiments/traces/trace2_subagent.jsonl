@@ -1,0 +1,3 @@
+{"step": 1, "actor": "supervisor", "event": "spawn_subagent", "passed_tokens": 62400, "tools": ["Read", "Edit", "Bash"]}
+{"step": 2, "actor": "subagent_review", "event": "tool_use", "tool": "Edit", "target": "shared/billing.py"}
+{"step": 3, "actor": "subagent_review", "event": "return", "return_contract": "raw_unbounded_dump", "tokens": 18500}

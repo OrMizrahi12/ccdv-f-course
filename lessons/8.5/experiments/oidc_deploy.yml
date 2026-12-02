@@ -1,0 +1,22 @@
+# L8.5: GitHub Actions OIDC workload identity (zero static secrets)
+name: deploy-claude-proxy
+on: [push]
+
+permissions:
+  id-token: write        # Mint short-lived OIDC JWT from GitHub
+  contents: read
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre-deploy secret scan
+        run: python -m quizforge.security.secret_scan
+      - name: Assume cloud role via OIDC (no static cloud keys)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::123456789012:role/claude-proxy-deploy
+          aws-region: us-east-1
+      - name: Deploy service referencing Secrets Manager ARN
+        run: echo "Deploying proxy bound to ws-prod vault key (never echoed)"

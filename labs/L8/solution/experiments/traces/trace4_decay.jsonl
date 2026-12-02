@@ -1,0 +1,4 @@
+{"turn": 1, "tool": "fetch_logs", "raw_tool_bytes": 16200, "context_tokens": 9800, "compacted": false}
+{"turn": 8, "tool": "fetch_logs", "raw_tool_bytes": 15900, "context_tokens": 68400, "compacted": false}
+{"turn": 16, "tool": "fetch_logs", "raw_tool_bytes": 16400, "context_tokens": 129500, "compacted": false}
+{"turn": 20, "tool": "fetch_logs", "raw_tool_bytes": 15800, "context_tokens": 158200, "compacted": false, "instruction_followed": false}

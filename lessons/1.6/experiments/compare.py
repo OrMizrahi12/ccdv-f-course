@@ -4,25 +4,34 @@ from dotenv import load_dotenv
 
 load_dotenv()
 client = anthropic.Anthropic()
-TASK = "Write one multiple-choice quiz question about HTTP status codes: four options, mark the answer, one-line explanation."
-PRICES = {   # dollars per million tokens, input and output (pricing page, 2026-10-08)
-    "claude-haiku-4-5-20251001": (1.00, 5.00),
+
+TASK = (
+    "Write one multiple-choice quiz question about HTTP status codes: "
+    "four options, mark the answer, one-line explanation."
+)
+
+# Dollars per million tokens (input, output) - checked 2026-12-02
+PRICES = {
     "claude-haiku-5-5": (0.10, 0.50),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-opus-5-5": (4.00, 20.00),
+    "claude-haiku-4-5-20251001": (1.00, 5.00),
 }
 
+print(f"{'MODEL':26} {'TIME':>6} {'IN':>5} {'OUT':>5} {'COST':>9}")
+print("-" * 56)
 for model, (price_in, price_out) in PRICES.items():
     start = time.perf_counter()
     message = client.messages.create(
         model=model,
-        max_tokens=1000,
+        max_tokens=800,
         messages=[{"role": "user", "content": TASK}],
     )
     seconds = time.perf_counter() - start
-    usage = message.usage
-    cost = (usage.input_tokens * price_in + usage.output_tokens * price_out) / 1_000_000
-    text = next(block.text for block in message.content if block.type == "text")
-    question = next(line for line in text.splitlines() if "?" in line).replace("**", "")
-    print(f"{model:26} {seconds:5.2f} s {usage.input_tokens:4} in {usage.output_tokens:4} out  ${cost:.5f}  {[b.type for b in message.content]}")
-    print("    " + question.removeprefix("Question:").strip()[:100])
+    u = message.usage
+    cost = (u.input_tokens * price_in + u.output_tokens * price_out) / 1_000_000
+    text = next(b.text for b in message.content if b.type == "text")
+    qline = next((ln for ln in text.splitlines() if "?" in ln), text.splitlines()[0])
+    qline = qline.replace("**", "").removeprefix("Question:").strip()
+    print(f"{model:26} {seconds:5.2f}s {u.input_tokens:5} {u.output_tokens:5}  ${cost:.5f}")
+    print(f"  -> {qline[:74]}")

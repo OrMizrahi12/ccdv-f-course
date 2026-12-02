@@ -1,0 +1,23 @@
+# Module 9 on one page: Shipping and Reuse
+
+CCDV-F v1.1 · Applications and Integration (Domain 2, 20%, ~12 of 60 scored items; 70 total items) and Release Planning (Domain 5, 12%) · checked against the Claude docs, Claude Code docs, GitHub docs, and Exam Guide v1.1 on 2026-12-02
+
+| Lesson | Keep this |
+|---|---|
+| 9.1 From business need to requirements | Translate stakeholder requests into numbered requirements: functional requirements with concrete acceptance tests, and infrastructure requirements with hard numbers (p95 latency, peak volume, unit cost, data residency, retention/ZDR). Compute capacity and cost from real token counts and logs, check binding constraints before coding, and map every requirement to an architecture component and test. |
+| 9.2 The systems life cycle | Develop, implement, operate, maintain. Ship with standard SDLC hygiene: issue with acceptance criteria, feature branch, human-reviewed plan, small tested commits, PR with automated CI/eval checks and calibrated human review (strictest on high-risk auth/payment/DB changes), protected `main` branch, and an operational runbook. People stay accountable for irreversible changes. |
+| 9.3 Refactoring and modernization | Pin existing behavior with characterization tests first, prove those tests catch breaks, and refactor in small verified steps. Run large migrations in stages: discovery (inventory, dependency map, coverage baseline, parity judge), living rulebook refined on a trial slice, resumable queue, implement-review-fix loops, and human approval gates per stage. |
+| 9.4 Where it runs | First-party Claude API, Claude Platform on AWS, Amazon Bedrock, Google Cloud Vertex AI, and Microsoft Foundry differ in data processor agreements, feature parity (e.g., structured outputs, batch, caching), inference residency, billing channels, and latency. Choose by binding constraints, centralize client construction in one platform factory that fails fast on unsupported features at startup, and document the tradeoff in an ADR. |
+| 9.5 Versioning what ships | Lock every artifact that defines a release: git commit SHA, config hash, pinned model snapshot ID (dated snapshot pre-4.6; dateless snapshot from 4.6+, e.g., `claude-haiku-5-5`, `claude-sonnet-5-5` — never moving aliases), immutable versioned prompt files, and semver-constrained plugin dependencies (`~`/`^`) backed by git tags. Track deprecations (>=60 days' notice). Treat model upgrades as releases: check migration guide & tokenizer deltas, run golden regression evals against baseline, deploy via a canary with pre-written promotion/rollback rules, and keep rollback to one revert. |
+| 9.6 Accelerators and coordinated deployments | Separate shared package assets (code, versioned prompts, graders, tests) from per-deployment configuration (content root, models, budget, scoped workspace key, residency). Enforce tenant/deployment boundaries in infrastructure and code (never prompts): separate workspaces, keys, spend caps, data stores, and logs; central coordinators read aggregated status only. Prove portability with a fresh-clone test following only the README. |
+
+## The four traps
+
+| Trap | It sounds like | Why it's wrong |
+|---|---|---|
+| Newest is safest | "Point prod at the latest moving alias." "Cut over to the new model on Friday without evals." | Moving aliases shift behavior and token counts unannounced. Pin exact snapshots, recount tokens, prove parity on golden regression evals, canary first, and keep a one-revert rollback. |
+| Big bang | "Rewrite the legacy service in one PR." "Skip characterization tests." | Without parity tests and small staged gates, regressions are invisible and impossible to isolate or roll back cleanly. |
+| Pick by brand or list price | "Use whichever cloud we like without checking feature parity or residency." | Unchecked binding constraints (ZDR, regional residency, structured output support, processor terms) cause late failures. Check docs first and fail fast in a centralized platform factory. |
+| Copy-paste reuse | "Fork the repo per client." "Put all tenants in one workspace and tell `system` to keep them apart." | Forks drift immediately and prompts are not data boundaries. Ship one parameterized package with hard per-tenant infrastructure, workspace, key, and data isolation. |
+
+Sources: platform.claude.com/docs (Models overview, Model IDs and versioning, Model deprecations, Migration guides, Rate limits, Data residency, Workspaces, Cloud platforms), code.claude.com/docs (Workflows, GitHub Actions, Plugins & dependencies), docs.github.com (Protected branches), and the CCDV-F v1.1 Exam Guide (effective December 7, 2026). Details evolve: confirm them in the official docs.

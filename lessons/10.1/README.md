@@ -1,61 +1,28 @@
-# Student kit: Lesson 10.1, Capstone tour
+# Lesson 10.1: Capstone tour: Quiz Forge across all 8 CCDV-F v1.1 domains
 
-Claude Certified Developer – Foundations (CCDV-F) · Section 10: Exam Readiness · Lesson 1
+- **Course:** Pass the CCDV-F Exam 2026: Claude Certified Developer Course (v1.1 Update)
+- **Domain / Skill:** Section 10 · All 8 Official CCDV-F v1.1 Domains & All 24 Official Skills (70 items: 60 scored + 10 unscored, 120 min, pass 720)
+- **API Baseline:** `anthropic-version: 2026-10-21`, Python SDK `2.16.0`, active `claude-haiku-5-5` & `claude-sonnet-5-5`
 
-This lesson adds no code. It walks your finished `quiz-forge` project (the end of Lab 9, version 1.0.0) layer by layer, then runs it once, end to end. This kit has the layer map, the commands of the run, and what to check at each step.
+## Included Files
 
-By the end of the lesson you can:
+| File | Description |
+|---|---|
+| `lesson-notes.md` | Complete 8-domain v1.1 blueprint map, weight breakdown, cornerstone file walkthrough (`models.lock.toml`, `evals/calibrate.py`, `quizforge/security/guard.py`), and offline verification checklist |
+| `experiments/capstone_blueprint_map.py` | Verifies every mapped Quiz Forge module against all 8 CCDV-F v1.1 domains and 24 official skills (`Total: 100% weight | 24 official skills | Missing paths: 0`) |
 
-- walk the whole of Quiz Forge, part by part;
-- name the exam domain each part answers;
-- run it end to end, from a lesson to an approved question.
+## Running the Capstone Verification
 
-**Quick check:** before you move on, take this lesson's quick check. It's a few short questions, and it takes a couple of minutes.
+From your `quiz-forge` repository root (zero live API cost; runs offline in ~1 second):
 
-## The layer map
+```bash
+python experiments/capstone_blueprint_map.py
 
-Open one file per layer, and say out loud which exam domain it answers.
+pytest -q tests/test_stream.py tests/test_agent.py tests/test_validate.py \
+  tests/test_caching.py tests/test_mcp.py tests/test_evals.py \
+  tests/test_plugin.py tests/test_secret_scan.py
+```
 
-| Layer | Open this | Module | Exam domain |
-|---|---|---|---|
-| The call | `config.toml` (`[models]`, `[route.*]`, the budgets) | 1 | Model Selection and Optimization; API mechanics |
-| The prompt | `prompts/item_writer/` (the versions and their lock) | 2 | Prompt and Context Engineering |
-| The contract | `quizforge/schema.py` | 3 | Tools and MCPs; API mechanics |
-| The agents | `quizforge/team.py` | 4 | Agents and Workflows |
-| The workbench | `CLAUDE.md`, and the plugin's `hooks.json` | 5 | Claude Code |
-| The server | `mcp_server/server.py` | 6 | Tools and MCPs |
-| The proof | `evals/gate.py` | 7 | Eval, Testing, and Debugging |
-| The guards | `quizforge/guards.py` | 8 | Security and Safety |
-| The release | `quizforge/release.py` | 9 | Applications and Integration |
-
-For each layer, find the control: the code that enforces a rule, whatever the model decides. A schema, a hook, a gate or a guard is a control; a line in a prompt or in `CLAUDE.md` is an instruction.
-
-## Before you start
-
-- Your `quiz-forge` project at the end of Lab 9, on `main`, with a clean `git status`.
-- Your API key in `.env`.
-- Cost: one `qf write` for one lesson, on Haiku. On the recording machine, that was six requests for less than half a cent.
-
-## The run (the lesson's order)
-
-Run these in the project folder. On Windows, the venv's programs are in `.venv\Scripts\` instead of `.venv/bin/`.
-
-1. `git log --oneline --first-parent | head -14`, then `git tag`. Check that every release has a tag.
-2. `.venv/bin/python -m pytest -q`. Every test passes, and none calls the API.
-3. `.venv/bin/qf write --lesson L3.2` (or any lesson in your library). The writer drafts and checks its quotes; the checker reviews in a clean context. Read the checker's verdict for each question.
-4. `.venv/bin/qf review --lesson L3.2`. Read each question in full (the options, the answer, the reason, the quote, the verdict) before you approve it. Decline anything you wouldn't put in front of a learner.
-5. `.venv/bin/qf export --format md`, then open the file in `runs/exports/`. Your approved question is there, under its exam domain.
-6. `.venv/bin/python -m quizforge.release --check`. Expect exit 0. Read any "watch" line: it names a model with a retirement date, which is your next upgrade, through the evals first.
-7. `.venv/bin/qf report --since 1d`. Check that each feature is inside its budget.
-8. `git status`. Only data should have changed (`bank/`). If any code changed, find out why before you go on.
-
-## What the lesson printed
-
-These results are from the recording machine (2026-10-13). Model output varies, so your questions will differ.
-
-- **The tests:** `350 passed`.
-- **`qf write --lesson L3.2`:** two questions saved to pending; the checker found both quotes supported; 6 requests, $0.00421.
-- **`qf review`:** one question approved.
-- **`release --check`:** Quiz Forge 1.0.0, every model active, every prompt locked, exit 0, with one "watch" line for the batch route's Haiku 4.5 (it retires no sooner than October 15, 2026).
-- **`qf report --since 1d`:** 519 requests, $1.9677, over the project's last day.
-- **`git status`:** the new approved question, and `bank/approved/MANIFEST.sha256`, sealed again. No code changed.
+Expected highlights:
+- `capstone_blueprint_map.py` prints all 8 domains in descending exam-weight order and ends with `Total: 100% weight | 24 official skills | Missing paths: 0` on `anthropic-version: 2026-10-21`.
+- The 8-domain offline `pytest` command passes `42 passed` in roughly 1 second with zero network calls.
